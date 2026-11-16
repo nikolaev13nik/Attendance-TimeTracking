@@ -15,7 +15,7 @@ public class SessionChangeService extends DataTimeServiceBase<EditDataTimeUserDt
     @Override
     protected void fetch(DataTimeContext<EditDataTimeUserDto> context) {
         context.getUserWorkSessionList()
-                .add(findRecordOrThrow(context.getEditDto().getId(), context.getTenantId()));
+                .add(findRecordOrThrow(context.getEditDto().getId(), context.getTenantId(), context.getIdUser()));
     }
 
     @Override

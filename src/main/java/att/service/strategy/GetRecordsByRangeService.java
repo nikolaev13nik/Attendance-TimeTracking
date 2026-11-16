@@ -9,6 +9,10 @@ import att.service.base.DataTimeServiceBase;
 public class GetRecordsByRangeService extends DataTimeServiceBase<Void> {
 
     @Override
+    public void preExecution(DataTimeContext<Void> context) {
+    }
+
+    @Override
     protected void fetch(DataTimeContext<Void> context) {
         context.setUserWorkSessionList(timeRepository.findByUserIdAndWorkDateBetween(context.getTenantId(),
                 context.getIdUser(),

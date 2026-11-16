@@ -89,7 +89,7 @@ public class AttendanceTimeTrackingController implements TimeTrackingApi {
     public ResponseEntity<DataTimeDto> editRecord(@PathVariable Integer tenantId,
                                                   @RequestBody EditDataTimeUserDto dataTimeDto) {
         DataTimeContext<EditDataTimeUserDto> context = DataTimeContext.<EditDataTimeUserDto>builder()
-                .editDto(dataTimeDto).tenantId(tenantId).build();
+                .editDto(dataTimeDto).idUser(dataTimeDto.getIdUser()).tenantId(tenantId).build();
         sessionChangeService.execute(context);
         return ResponseEntity.ok(context.getSingleResponseDataTimeDto());
     }
@@ -201,9 +201,10 @@ public class AttendanceTimeTrackingController implements TimeTrackingApi {
 
     @AdminOnly
     @Override
-    public ResponseEntity<DataTimeDto> removeRecord(@PathVariable Integer tenantId, @PathVariable Integer id) {
+    public ResponseEntity<DataTimeDto> removeRecord(@PathVariable Integer id, @PathVariable Integer tenantId,
+                                                    @PathVariable Integer idUser) {
         DataTimeContext<DataTimeDto> context =
-                DataTimeContext.<DataTimeDto>builder().recordId(id).tenantId(tenantId).build();
+                DataTimeContext.<DataTimeDto>builder().recordId(id).idUser(idUser).tenantId(tenantId).build();
         removeRecordService.execute(context);
         return ResponseEntity.ok(context.getSingleResponseDataTimeDto());
     }
@@ -213,16 +214,17 @@ public class AttendanceTimeTrackingController implements TimeTrackingApi {
     public ResponseEntity<LeaveDayDto> editLeaveDay(@PathVariable Integer tenantId,
                                                     @RequestBody EditLeaveDayDto editLeaveDayDto) {
         DataTimeContext<EditLeaveDayDto> context = DataTimeContext.<EditLeaveDayDto>builder()
-                .editLeaveDayDto(editLeaveDayDto).tenantId(tenantId).build();
+                .editLeaveDayDto(editLeaveDayDto).idUser(editLeaveDayDto.getIdUser()).tenantId(tenantId).build();
         leaveDayChangeService.execute(context);
         return ResponseEntity.ok(context.getSingleResponseLeaveDayDto());
     }
 
     @AdminOnly
     @Override
-    public ResponseEntity<LeaveDayDto> removeLeaveDay(@PathVariable Integer tenantId, @PathVariable Integer id) {
+    public ResponseEntity<LeaveDayDto> removeLeaveDay(@PathVariable Integer id, @PathVariable Integer tenantId,
+                                                      @PathVariable Integer idUser) {
         DataTimeContext<LeaveDayDto> context =
-                DataTimeContext.<LeaveDayDto>builder().leaveDayId(id).tenantId(tenantId).build();
+                DataTimeContext.<LeaveDayDto>builder().leaveDayId(id).idUser(idUser).tenantId(tenantId).build();
         leaveDayRemoveService.execute(context);
         return ResponseEntity.ok(context.getSingleResponseLeaveDayDto());
     }

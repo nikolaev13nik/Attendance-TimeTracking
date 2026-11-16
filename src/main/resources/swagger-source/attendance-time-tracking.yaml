@@ -573,7 +573,7 @@ paths:
           $ref: '#/responses/500-InternalServerError'
 
 
-  /attendance/sessionRemove/tenant/{tenantId}/session/{id}:
+  /attendance/sessionRemove/tenant/{tenantId}/userId/{idUser}/session/{id}:
     delete:
       summary: Removes a work-time record
       operationId: removeRecord
@@ -594,6 +594,13 @@ paths:
           required: true
           type: integer
           format: int32
+        - name: idUser
+          in: path
+          description: |
+            Unique identifier of the user who owns the time record
+          required: true
+          type: integer
+          format: int32
       responses:
         '200':
           description: |
@@ -609,7 +616,7 @@ paths:
         '500':
           $ref: '#/responses/500-InternalServerError'
 
-  /attendance/leaveDayRemove/tenant/{tenantId}/leaveDay/{id}:
+  /attendance/leaveDayRemove/tenant/{tenantId}/userId/{idUser}/leaveDay/{id}:
     delete:
       summary: Removes a leave-day record
       operationId: removeLeaveDay
@@ -627,6 +634,13 @@ paths:
           in: path
           description: |
             Unique identifier of the tenant
+          required: true
+          type: integer
+          format: int32
+        - name: idUser
+          in: path
+          description: |
+            Unique identifier of the user who owns the leave day
           required: true
           type: integer
           format: int32
@@ -710,10 +724,17 @@ definitions:
     type: object
     description: |
       Input for editing a work-time record's start and/or finish
+    required:
+      - idUser
     properties:
       id:
         description: |
           Unique identifier of the record to edit
+        type: integer
+        format: int32
+      idUser:
+        description: |
+          Unique identifier of the user who owns the record
         type: integer
         format: int32
       openSessionDate:
@@ -829,10 +850,17 @@ definitions:
     description: |
       Input for editing a leave-day record's date and/or portions. Only the properties
       present are changed; the rest keep their stored value
+    required:
+      - idUser
     properties:
       id:
         description: |
           Unique identifier of the leave day to edit
+        type: integer
+        format: int32
+      idUser:
+        description: |
+          Unique identifier of the user who owns the leave day
         type: integer
         format: int32
       date:

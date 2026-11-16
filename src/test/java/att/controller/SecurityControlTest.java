@@ -189,8 +189,8 @@ public class SecurityControlTest extends BaseApiControllerTest {
     void removeRecordForbiddenTest() {
         long recordCountBefore = sessionAttendanceTimeRepository.count();
 
-        ResponseEntity<String> response = sendRequestWithUserRole(HttpMethod.DELETE, REMOVE_URL,
-                SEEDED_FINISHED_ID, 123, null, jwtTokenUserTenant_123);
+        ResponseEntity<String> response = sendRequestWithUserRole(HttpMethod.DELETE,
+                String.format(REMOVE_URL, 123, USER_ID, SEEDED_FINISHED_ID), null, 123, null, jwtTokenUserTenant_123);
         assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
         assertEquals(FORBIDDEN_MESSAGE, errorMessage(response));
         assertTrue(sessionAttendanceTimeRepository.existsById(SEEDED_FINISHED_ID));
@@ -261,8 +261,9 @@ public class SecurityControlTest extends BaseApiControllerTest {
     void removeLeaveDayForbiddenTest() {
         long countBefore = leaveDaysRepository.count();
 
-        ResponseEntity<String> response = sendRequestWithUserRole(HttpMethod.DELETE, LEAVE_DAY_REMOVE_URL,
-                SEEDED_LEAVE_SICK_ID, 123, null, jwtTokenUserTenant_123);
+        ResponseEntity<String> response = sendRequestWithUserRole(HttpMethod.DELETE,
+                String.format(LEAVE_DAY_REMOVE_URL, 123, USER_ID, SEEDED_LEAVE_SICK_ID), null, 123, null,
+                jwtTokenUserTenant_123);
         assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
         assertEquals(FORBIDDEN_MESSAGE, errorMessage(response));
         assertTrue(leaveDaysRepository.existsById(SEEDED_LEAVE_SICK_ID),

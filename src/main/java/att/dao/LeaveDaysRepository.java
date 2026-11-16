@@ -15,7 +15,7 @@ import att.model.LeaveDay;
 @Repository
 public interface LeaveDaysRepository extends JpaRepository<LeaveDay, Integer> {
 
-    Optional<LeaveDay> findByIdAndTenantId(Integer id, Integer tenantId);
+    Optional<LeaveDay> findByIdAndTenantIdAndIdUser(Integer id, Integer tenantId, Integer idUser);
 
     Optional<LeaveDay> findByTenantIdAndIdUserAndLeaveDate(Integer tenantId, Integer idUser, LocalDate leaveDate);
 

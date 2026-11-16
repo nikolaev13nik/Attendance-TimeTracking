@@ -20,7 +20,7 @@ public interface SessionAttendanceTimeRepository extends JpaRepository<DataTime,
     List<DataTime> findByTenantIdAndIdUserAndWorkDateOrderByIdDesc(Integer tenantId, Integer idUser,
                                                                    LocalDate workDate);
 
-    Optional<DataTime> findByIdAndTenantId(Integer id, Integer tenantId);
+    Optional<DataTime> findByIdAndTenantIdAndIdUser(Integer id, Integer tenantId, Integer idUser);
 
     @Query(value = "SELECT COUNT(DISTINCT work_date) FROM att_work_sessions " +
             "WHERE tenant_id = :tenantId " +

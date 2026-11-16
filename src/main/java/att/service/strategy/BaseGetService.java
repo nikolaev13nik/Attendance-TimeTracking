@@ -20,6 +20,10 @@ public abstract class BaseGetService<R> extends DataTimeServiceBase<R> {
     }
 
     @Override
+    public void preExecution(DataTimeContext<R> context) {
+    }
+
+    @Override
     protected void validate(DataTimeContext<R> context) {
         if (isNotEmpty(fetchIncompleteSessions(context.getTenantId(), context.getIdUser(),
                 context.getStartDate(), context.getEndDate()))) {

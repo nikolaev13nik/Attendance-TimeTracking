@@ -25,6 +25,8 @@ public class ErrorConstants {
                     "the statistic: %s";
     public static final String OVERLAPPING_SESSIONS_MSG =
             "Sessions with overlapping times are recorded, resolve them before computing the statistic: %s";
+    public static final String USER_BUSY_MSG =
+            "Data of user:%s is being changed by another request, retry shortly";
     public static final String REPORTER_UNRESOLVED_MSG =
             "Reporting user cannot be resolved: the request carries no user id";
 

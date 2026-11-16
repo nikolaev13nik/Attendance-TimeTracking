@@ -92,12 +92,12 @@ public abstract class BaseApiControllerTest {
     protected static final String MINUTES_URL = BASE_SUFFIX_URL + "/minutes" + TENANT_ID_URL;
     protected static final String OVERTIME_MINUTES_URL = BASE_SUFFIX_URL + "/overtimeMinutes" + TENANT_ID_URL;
     protected static final String CHECK_URL = BASE_SUFFIX_URL + "/check" + TENANT_ID_URL + "/user/%s";
-    protected static final String REMOVE_URL = BASE_SUFFIX_URL + "/sessionRemove" + TENANT_ID_URL + "/session/%s";
+    protected static final String REMOVE_URL = BASE_SUFFIX_URL + "/sessionRemove" + TENANT_ID_URL + "/userId/%s/session/%s";
     protected static final String ADD_LEAVE_DAYS_URL = BASE_SUFFIX_URL + "/addLeaveDays/tenant/%s/userId/%s";
     protected static final String LEAVE_DAYS_URL = BASE_SUFFIX_URL + "/leaveDays/tenant/%s/userId/%s";
     protected static final String LEAVE_DAY_CHANGE_URL = BASE_SUFFIX_URL + "/leaveDayChange" + TENANT_ID_URL;
     protected static final String LEAVE_DAY_REMOVE_URL =
-            BASE_SUFFIX_URL + "/leaveDayRemove" + TENANT_ID_URL + "/leaveDay/%s";
+            BASE_SUFFIX_URL + "/leaveDayRemove" + TENANT_ID_URL + "/userId/%s/leaveDay/%s";
     protected static final String STATISTIC_URL = BASE_SUFFIX_URL + "/statistic" + TENANT_ID_URL;
 
     protected static final Integer SEEDED_STAT_USER_ID = 7;
@@ -267,8 +267,13 @@ public abstract class BaseApiControllerTest {
 
     protected ResponseEntity<String> sendDeleteRequestWithAdmin(HttpMethod method, String path,
                                                                 Integer sessionId, int tenantId, Object requestBody) {
+        return sendDeleteRequestWithAdmin(method, path, sessionId, USER_ID, tenantId, requestBody);
+    }
 
-        return sendRequest(method, String.format(path, tenantId, sessionId), requestBody,
+    protected ResponseEntity<String> sendDeleteRequestWithAdmin(HttpMethod method, String path,
+                                                                Integer sessionId, Integer idUser, int tenantId,
+                                                                Object requestBody) {
+        return sendRequest(method, String.format(path, tenantId, idUser, sessionId), requestBody,
                 getHeaders(adminToken(tenantId)));
     }
 
@@ -349,8 +354,14 @@ public abstract class BaseApiControllerTest {
     }
 
     protected EditDataTimeUserDto createEditDataTimeUserDto(Integer id, OffsetDateTime start, OffsetDateTime finish) {
+        return createEditDataTimeUserDto(id, USER_ID, start, finish);
+    }
+
+    protected EditDataTimeUserDto createEditDataTimeUserDto(Integer id, Integer idUser, OffsetDateTime start,
+                                                            OffsetDateTime finish) {
         return EditDataTimeUserDto.builder()
                 .id(id)
+                .idUser(idUser)
                 .openSessionDate(start)
                 .closeSessionDate(finish)
                 .build();
@@ -442,8 +453,14 @@ public abstract class BaseApiControllerTest {
 
     protected EditLeaveDayDto createEditLeaveDayDto(Integer id, LocalDate date, Double vacationAmount,
                                                     Double sickAmount) {
+        return createEditLeaveDayDto(id, USER_ID, date, vacationAmount, sickAmount);
+    }
+
+    protected EditLeaveDayDto createEditLeaveDayDto(Integer id, Integer idUser, LocalDate date,
+                                                    Double vacationAmount, Double sickAmount) {
         return EditLeaveDayDto.builder()
                 .id(id)
+                .idUser(idUser)
                 .date(date)
                 .vacationAmount(vacationAmount)
                 .sickAmount(sickAmount)

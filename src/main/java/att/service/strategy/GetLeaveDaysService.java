@@ -17,6 +17,10 @@ public class GetLeaveDaysService extends DataTimeServiceBase<Void> {
     private LeaveDayMapper leaveDayMapper;
 
     @Override
+    public void preExecution(DataTimeContext<Void> context) {
+    }
+
+    @Override
     protected void fetch(DataTimeContext<Void> context) {
         leaveDaysRepository.findByTenantIdAndIdUserAndLeaveDateBetween(
                         context.getTenantId(), context.getIdUser(), context.getStartDate(), context.getEndDate())

@@ -29,7 +29,8 @@ public class LeaveDayChangeService extends DataTimeServiceBase<EditLeaveDayDto> 
 
     @Override
     protected void fetch(DataTimeContext<EditLeaveDayDto> context) {
-        context.putLeaveDayOnContext(findLeaveDayOrThrow(context.getEditLeaveDayDto().getId(), context.getTenantId()));
+        context.putLeaveDayOnContext(findLeaveDayOrThrow(context.getEditLeaveDayDto().getId(),
+                context.getTenantId(), context.getIdUser()));
     }
 
     @Override
