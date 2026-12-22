@@ -29,6 +29,12 @@ spec:
           ports:
             - containerPort: {{ .Values.service.targetPort }}
 
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.config.name }}
+            - configMapRef:
+                name: timetracking-config
+
           env:
             - name: JAVA_TOOL_OPTIONS
               value: {{ .Values.javaToolOptions | quote }}
@@ -36,39 +42,6 @@ spec:
               value: {{ .Values.logFormat | quote }}
             - name: LOGGING_STRUCTURED_JSON_RENAME_LEVEL
               value: severity
-
-            - name: POSTGRES_HOST
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: POSTGRES_HOST
-            - name: POSTGRES_PORT
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: POSTGRES_PORT
-            - name: SPRING_DATASOURCE_DRIVER_CLASS_NAME
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: SPRING_DATASOURCE_DRIVER_CLASS_NAME
-            - name: SPRING_JPA_DATABASE_PLATFORM
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: SPRING_JPA_DATABASE_PLATFORM
-
-            - name: ATTENDANCE_ACCOUNTING_BASE_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: {{ .Values.accountingBaseUrlKey }}
-
-            - name: KAFKA_BOOTSTRAP_SERVERS
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ .Values.config.name }}
-                  key: {{ .Values.kafkaBootstrapServersKey }}
 
             - name: SPRING_DATASOURCE_URL
               value: "jdbc:postgresql://$(POSTGRES_HOST):$(POSTGRES_PORT)/{{ .Values.database.name }}?currentSchema={{ .Values.database.schema }}"
@@ -87,28 +60,6 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.secret.name }}
                   key: {{ .Values.jwtSecretKey }}
-
-            {{- with .Values.connectTimeoutMs }}
-            - name: ATT_INTEGRATION_ATTENDANCE_ACCOUNTING_CONNECT_TIMEOUT_MS
-              valueFrom:
-                configMapKeyRef:
-                  name: timetracking-config
-                  key: ATT_INTEGRATION_ATTENDANCE_ACCOUNTING_CONNECT_TIMEOUT_MS
-            {{- end }}
-            {{- with .Values.readTimeoutMs }}
-            - name: ATT_INTEGRATION_ATTENDANCE_ACCOUNTING_READ_TIMEOUT_MS
-              valueFrom:
-                configMapKeyRef:
-                  name: timetracking-config
-                  key: ATT_INTEGRATION_ATTENDANCE_ACCOUNTING_READ_TIMEOUT_MS
-            {{- end }}
-            {{- with .Values.overtimeDailyThreshold }}
-            - name: ATT_OVERTIME_DAILY_THRESHOLD
-              valueFrom:
-                configMapKeyRef:
-                  name: timetracking-config
-                  key: ATT_OVERTIME_DAILY_THRESHOLD
-            {{- end }}
 
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
